@@ -3,6 +3,12 @@
 One entry per published story: title, link, and a 2-4 line summary ready
 to paste into LinkedIn. Newest first.
 
+## Data Storage for AI Apps: PostgreSQL, pgvector, Redis and Object Storage (Week 07, mlops)
+https://www.orivale.com/mlops/week-07-data-storage-for-ai-apps
+
+A chatbot that can't tell a citizen whether their permit was approved isn't an AI app yet. Queen Leela's kingdom shows why: a language model needs a data layer behind it.
+Four keepers divide the work: PostgreSQL holds the official records, pgvector finds policies by meaning (RAG), Redis caches the questions everyone keeps asking, and object storage keeps the actual PDFs. The intelligence isn't the model alone, it's knowing what to store, where to find it, and when to trust it.
+
 ## AI Product Metrics (Week 3, evaluation)
 https://www.orivale.com/evaluation/week-03-AI-metrics
 

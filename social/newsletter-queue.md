@@ -29,6 +29,7 @@ subscribers are fully decoupled.
 - [ ] ReMe: Helping AI Agents Learn From Experience — https://www.orivale.com/concepts/week-05-reme
 - [ ] Google ADK — https://www.orivale.com/mlops/week-06-google-adk
 - [ ] AI Product Metrics — https://www.orivale.com/evaluation/week-03-AI-metrics
+- [ ] Data Storage for AI Apps: PostgreSQL, pgvector, Redis and Object Storage — https://www.orivale.com/mlops/week-07-data-storage-for-ai-apps
 
 ## Sent
 
