@@ -2,13 +2,13 @@
 title: "Data Storage for AI Apps: PostgreSQL, pgvector, Redis and Object Storage"
 track: "mlops"
 week: 7
-description: "Queen Leela wants an AI assistant for her citizens, but a language model alone cannot track permits or retrieve policies. This mlops story introduces the four data systems behind a production AI application: PostgreSQL for structured records, pgvector for semantic search and RAG, Redis for caching with TTL, and object storage (S3, GCS) for documents, and shows how they work together with permissions, versioning, freshness, and graceful failure."
-tagline: "four keepers, four kinds of storage"
+description: "The four data systems behind a production AI application: PostgreSQL for structured records, pgvector for embeddings and semantic search, RAG, Redis caching with TTL, and object storage (S3, GCS) for documents, and how they work together with access control, versioning, freshness, and graceful failure."
+tagline: "four keepers, one answer"
 icon: "🗄️"
 characters: ["Queen Leela", "The Chief Engineer", "The Keeper of Records", "The Keeper of Meaning", "The Keeper of Speed", "The Keeper of Documents"]
 publishDate: 2026-12-07
 draft: false
-socialSnippet: "An AI chatbot that can't look up your permit status isn't an app. A kingdom story on the data layer behind real AI systems: PostgreSQL for records, pgvector for meaning, Redis for speed, and object storage for documents, all working together."
+socialSnippet: "Queen Leela's new AI assistant answers any general question but cannot find one citizen's permit. A story about the four keepers behind a real AI app: PostgreSQL, pgvector and RAG, Redis caching with TTL, and object storage."
 quiz:
   - tier: "basic"
     question: "In an AI application's data layer, what is the main job of a relational database such as PostgreSQL?"
@@ -36,143 +36,143 @@ quiz:
     answer: 2
 ---
 
-Queen Leela had decided to modernize Aurelia's public services. Every day, thousands of citizens visited government offices to ask about land records, tax payments, business permits, and public policies. Some waited hours just to find out whether their application had been approved. Others returned several times because they had forgotten a document or misunderstood a regulation.
+It is a grey morning in Aurelia, and the line outside the record office already curls around the courtyard.
 
-The Queen wanted to build an AI assistant that could answer these questions, retrieve government documents, and help citizens track their applications without visiting the offices.
+*Queen Leela* watches it from her window. Somewhere in that line is Aarav, a baker whose business permit expires at the end of the month. He has come 3 times already, once because he forgot a document, once because the clerk had gone to lunch, and today just to ask one thing.
 
-Her engineers had already selected a language model and built a simple chatbot. During the first demonstration, Leela asked, "What documents do I need to renew my business permit?"
+*"What do I need to renew my permit, and have I already paid the fee?"*
 
-The chatbot gave a reasonable answer.
+For centuries the kingdom answered such questions with clerks, ledgers, and patience. But the line never grows shorter, and Leela has decided it is time to try something new.
 
-She then asked, "What is the status of my permit application?"
+Pre-read: [Vector DB & RAG](https://www.orivale.com/concepts/week-03-vectordb-rag), *what is an embedding, and what is RAG?*
 
-The chatbot hesitated.
+Her engineers had built her an assistant, a language model that could read and write like a scholar. Leela sat down to try it.
 
-"Your Majesty, I don't have access to that information."
+"What documents do I need to renew a business permit?" she asked.
 
-Leela frowned. "But we have thousands of permit records. Why can't it find mine?"
+The assistant answered well, clear and polite.
 
-The Chief Engineer explained that the language model could understand questions, but it needed access to the kingdom's actual data. It also needed somewhere to store documents, remember conversations, and retrieve relevant information.
+Then she asked the real question.
 
-"So we need a database?" Leela asked.
+"What is the status of Aarav's permit application?"
 
-"Not exactly, Your Majesty. We need different ways of storing and retrieving information. Not all information should be treated the same way."
+The assistant paused.
 
-He introduced four keepers who would manage the kingdom's information.
+"Your Majesty, I do not have access to that information."
 
-## The Keeper of Records — PostgreSQL
+Leela frowned. "We hold thousands of permit records. Why can it not find one baker's?"
 
-The first keeper maintained the kingdom's official records. Every citizen, application, and payment had a unique ID.
+*The Chief Engineer* stepped forward, a calm man who had wired half the palace himself.
 
-"This is **PostgreSQL**, Your Majesty. It stores structured information in tables and connects related records."
+"Because the model can understand your question, Majesty, but it has nowhere to look. It can speak. It cannot remember. For that it needs keepers."
 
-Leela asked, "So if a citizen wants to know whether their permit was approved?"
+He introduced four.
 
-"We search the Applications table using their application ID, verify their identity, and retrieve the exact status."
+*The Keeper of Records* had kept the kingdom's ledgers for 30 years. Every citizen, every permit, every payment was a row in his books, each with its own number. He forgot nothing and misplaced nothing.
 
-"And when the permit is approved?"
+*The Keeper of Meaning* was younger, and a little strange. She did not care for exact words. She listened for what people meant, matching a worried "my permit is late" to a clause the law called a renewal grace period.
 
-"The record is updated so everyone sees the latest information."
+*The Keeper of Speed* was impatient and hated doing the same work twice. He kept a small box by the door with answers to the questions everyone asked, and handed them out before you had finished speaking.
 
-Leela smiled. "So PostgreSQL is where we store and manage our official records."
+*The Keeper of Documents* was a quiet giant with a warehouse behind him, full of scanned deeds, tax receipts, portraits, and thousands of heavy scrolls no ledger could ever hold.
 
-## The Keeper of Meaning — pgvector
+Leela turned to the first keeper. "Aarav wants to know if his permit was approved."
 
-The second keeper managed thousands of government policies and regulations.
+*The Keeper of Records* opened a great book.
 
-"A citizen may ask about a late permit renewal, while our policy calls it a renewal grace period. How do we find the right document?"
+"I keep the official records in neat tables, one row for each application, linked to the citizen who filed it. I find Aarav by his number, read his row, and tell you the exact status."
 
-The keeper smiled. "We use **pgvector**. We divide documents into smaller chunks, convert them into embeddings, and store them in PostgreSQL."
+"And when the permit is approved?" Leela asked.
 
-"When a question arrives, we compare its meaning with those embeddings using **Cosine Similarity** and retrieve the closest matches."
+"I change that one row, and everyone who looks afterward sees the new answer."
 
-Leela nodded. "So we search by meaning, not just exact words."
+"That is called **PostgreSQL**," said *the Chief Engineer*. "Structured records the kingdom can trust."
 
-"Exactly. And when we give those documents to the AI before it answers, that's **RAG**."
+Leela nodded. "So **PostgreSQL** is where our facts live."
 
-## The Keeper of Speed — Redis
+Then she raised the harder case. "But the law is not a tidy table. Aarav spoke of a late renewal. Our statute never uses those words."
 
-The third keeper noticed that citizens repeatedly asked the same questions about office hours, permit fees, and application procedures.
+*The Keeper of Meaning* smiled.
 
-"Your Majesty, why make the AI search and generate the same answer every time?"
+"I do not search for words, Majesty. I cut each policy into small **chunks**, and for every chunk I write down its meaning as a list of numbers, an **embedding**. When a question arrives, I turn it into numbers too, and look for the chunks whose numbers point the same way."
 
-He introduced **Redis**, a fast in-memory data store.
+"Point the same way?" Leela asked.
 
-"We use **Caching** to temporarily store frequently requested information. When another citizen asks the same question, we can reuse a valid cached answer instead of repeating the entire process."
+"**Cosine Similarity**. A late renewal and a renewal grace period sit close together even with no shared words. Searching by meaning instead of spelling is **semantic search**."
 
-Leela smiled. "That saves time and money."
+She kept those chunks and their numbers inside the Keeper of Records' own books, through an extension called **pgvector**.
 
-"Exactly. We also use a **Time to Live (TTL)** so cached information expires, and refresh it when the original information changes."
+"And when I hand the closest policy to the assistant before it answers," she added, "so it speaks from the law and not from guesswork, that is **RAG**."
 
-## The Keeper of Documents — Object Storage
+Just then *the Keeper of Speed* groaned.
 
-The fourth keeper arrived carrying scanned land deeds, tax receipts, photographs, and thousands of PDF documents.
+"Majesty, 1,000 citizens this morning asked the very same thing: what are the permit fees? Must the assistant work it out 1,000 times?"
 
-"Your Majesty, these files are too large and varied to manage like ordinary records. We keep them in **Object Storage**, such as Amazon S3 or Google Cloud Storage."
+"What would you do instead?" Leela asked.
 
-Leela asked, "But how will the AI search them?"
+He tapped his little box. "The first time, I keep the answer here. The next 999 times, I hand it straight over. Storing ready answers is **Caching**, and it works because people ask the same few questions again and again."
 
-"We store the original files in object storage, their details and locations in PostgreSQL, and their searchable text embeddings in pgvector."
+"And when the fee changes?"
 
-"So each system has a different responsibility?"
+"I throw the old answer away. I also set a timer on every answer, a **TTL**, so nothing stale lives in my box for long."
 
-"Exactly. Object Storage preserves the files, PostgreSQL manages their records, and pgvector helps retrieve their meaning."
+Leela looked last at the quiet giant. "And Aarav's original deed, the one with the royal seal?"
 
-## The Four Keepers Work Together
+*The Keeper of Documents* lifted a heavy scroll.
 
-A few days later, Leela decided to test the complete system.
+"Files like this are too large and too varied for any ledger. I keep the originals in a great warehouse, **Object Storage**, the kind the outer kingdoms call Amazon S3 or Google Cloud Storage. I hold the file. *The Keeper of Records* holds a note of where it lives. *The Keeper of Meaning* holds the embedding of its words."
 
-She entered a sample citizen account and asked:
+"So each of you guards a different thing," Leela said.
 
-"My business permit expires next month. What documents do I need to renew it, and have I already paid the renewal fee?"
+"The file, the record, and the meaning," he agreed. "The same document, in three different hands."
 
-The AI assistant received the question and first verified the citizen's identity and permissions.
+A few days later Leela tested all four together. She logged in as a sample citizen and asked:
 
-It checked Redis for any valid cached information that could be reused.
+*"My permit expires next month. What do I need to renew it, and have I paid the fee?"*
 
-Next, it queried PostgreSQL to retrieve the citizen's application details, permit expiry date, and payment status.
+The assistant moved through the keepers in turn. It checked *the Keeper of Speed* for a ready answer. It asked *the Keeper of Records* for the citizen's permit date and payment. It asked *the Keeper of Meaning* for the right slice of the renewal policy. That slice pointed to a form in the warehouse, so it fetched the file from *the Keeper of Documents*. Only then did the model speak.
 
-It then searched pgvector for the most relevant sections of the kingdom's business permit renewal policy.
+"Your permit expires on November 30. The renewal requires proof of business registration and a valid identification document. Your renewal fee has not yet been recorded. Here is the policy and the checklist."
 
-The policy referred to a supporting document stored in Object Storage, so the application retrieved the authorized document.
+Leela smiled. The answer was exact, grounded in real records, and true.
 
-Finally, the language model combined the verified application details with the relevant policy information and prepared a response.
+Then she asked the questions a ruler must.
 
-"Your permit expires on November 30. The renewal policy requires proof of business registration and a valid identification document. Your renewal payment has not yet been recorded. Here is the relevant policy section and the document checklist."
+"What if a keeper falls ill, and the records cannot be reached?"
 
-Leela smiled. The answer was specific, supported by evidence, and connected to the citizen's actual records.
+"Then the assistant must not invent an answer," said *the Chief Engineer*. "It says plainly that it cannot verify the status, and asks the citizen to return shortly. A guess is worse than a delay."
 
-"But what if the database is unavailable?" she asked.
+"And when we change a law?"
 
-The engineer replied, "Then the system must not invent an answer. It should explain that the application status cannot be verified and ask the citizen to try again later."
+"We keep the old policy and the new one in order, and mark which is current. Keeping that order is **versioning**, and serving the latest instead of the stale is **freshness**. When the words change, *the Keeper of Meaning* writes fresh **embeddings**."
 
-"And if the policy documents are outdated?"
+"And if a stranger asks for Aarav's records?"
 
-"We track document versions, update the embeddings when policies change, and ensure outdated information is not presented as current."
+*The Keeper of Records* closed his book.
 
-"And if another citizen asks for this person's records?"
+"No one reads a citizen's private records just because the model asked. I check who is asking first. That is **access control**."
 
-"The system checks permissions before retrieving any private information. No keeper should reveal information simply because the language model asks for it."
+Leela nodded slowly. "So storage alone is not enough. We also need guards, watchmen, copies, and a way to recover when something breaks."
 
-Leela nodded. "Then storage alone isn't enough. We also need security, monitoring, backups, and reliable ways to recover from failure."
+"Exactly, Majesty. The four keepers are the foundation. The safety is in how we make them stand together."
 
-"Exactly, Your Majesty. The four keepers provide the foundation, but the entire system must be designed to work safely together."
+That evening she wrote it down for the council, one line each:
 
-That evening, the Queen reviewed the architecture one last time.
+*PostgreSQL remembers the kingdom's records.*
 
-PostgreSQL remembered the kingdom's official records.
+*pgvector retrieves knowledge by its meaning.*
 
-pgvector helped retrieve knowledge by meaning.
+*Redis makes the repeated work fast.*
 
-Redis made repeated work faster.
+*Object Storage preserves the original documents.*
 
-Object Storage preserved the original documents.
+She closed the notebook and smiled.
 
-And the AI assistant brought the information together to help citizens.
+"The intelligence of our new assistant does not come from the model alone. It comes from knowing what to store, where to find it, and when to trust it."
 
-Leela closed her notebook and smiled.
+*The Chief Engineer* bowed. "Exactly, Your Majesty."
 
-"The intelligence of our system does not come from the language model alone. It comes from knowing what information to store, where to find it, and when to trust it."
+The next morning Aarav asked his question once more. This time the answer came back before he had finished speaking.
 
 ## Terminology
 
@@ -207,3 +207,5 @@ Leela closed her notebook and smiled.
 **Access Control**: Ensuring users and services can access only the information they are authorized to use.
 
 **Data Freshness**: How closely stored or retrieved information reflects the latest valid source data.
+
+Suggested Reading: [Scaling RAG in Production](https://www.orivale.com/mlops/week-05-the-library-that-became-a-kingdom)
