@@ -219,3 +219,8 @@ resetting every time.
       forward.)
   - 2026-12-04: Always refer to the queen as "Queen Leela" in stories, in both
     narration and dialogue, never just "Leela". Added to `writer.md` section 4.
+  - 2026-12-04: Personified AI/model/software characters take the pronoun "it",
+    never "he" or "she" (e.g. the loan assistant Sevak). Human characters keep
+    their own pronouns. Added to `writer.md` section 11. Also: do not leave
+    petitioners/citizens physically waiting through to the evening just to get a
+    verdict; resolve the next day instead (from the week-04 bias story ending).

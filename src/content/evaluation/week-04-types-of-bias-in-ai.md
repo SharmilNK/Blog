@@ -50,7 +50,7 @@ Yet the assistant had returned 4 different answers. One citizen was approved at 
 
 "Same records. Same question. Why four answers?"
 
-*Sevak* was the kingdom's new loan assistant, an AI trained on 100 years of the realm's lending ledgers. He was eager, quick, and certain, and he answered every petitioner before they had finished bowing.
+*Sevak* was the kingdom's new loan assistant, an AI trained on 100 years of the realm's lending ledgers. It was eager, quick, and certain, and it answered every petitioner before they had finished bowing.
 
 *Raju* was a fisherman from the far eastern coast, where the old banks had never built a single branch.
 
@@ -68,15 +68,15 @@ Yet the assistant had returned 4 different answers. One citizen was approved at 
 
 She lifted a thin little stack.
 
-"Sevak never saw people like Raju while he was learning. So when Raju asks, Sevak only guesses, and a guess made from ignorance comes out as a refusal. The fault is not in Raju. It is in the records that taught Sevak. That is **data bias**, when the data used to train a model does not represent the people it must serve."
+"Sevak never saw people like Raju while it was learning. So when Raju asks, Sevak only guesses, and a guess made from ignorance comes out as a refusal. The fault is not in Raju. It is in the records that taught Sevak. That is **data bias**, when the data used to train a model does not represent the people it must serve."
 
-Queen Leela frowned. "So the gap in our ledgers became a gap in his judgement."
+Queen Leela frowned. "So the gap in our ledgers became a gap in its judgement."
 
 "Exactly, Majesty."
 
 *The Royal Auditor* turned next to Meera.
 
-"Meera earns as much as the others, but her coins arrive in bursts. Sevak was built to reward a steady monthly wage and to distrust anything uneven. No one wrote that rule to wound weavers. It was a design choice, a single line in his scoring. Yet that one choice fails every trade that is paid by the season."
+"Meera earns as much as the others, but her coins arrive in bursts. Sevak was built to reward a steady monthly wage and to distrust anything uneven. No one wrote that rule to wound weavers. It was a design choice, a single line in its scoring. Yet that one choice fails every trade that is paid by the season."
 
 She tapped the parchment.
 
@@ -88,11 +88,11 @@ Then she came to Iqbal, who had asked three times.
 
 The first time, Iqbal had asked plainly, and Sevak had leaned toward yes. The second time, anxious, he had added, "I know people like me are a risk," and Sevak had leaned toward no. The third time he had borrowed the worried words of the petitioner before him, and Sevak had leaned further still.
 
-"Sevak listens to how a thing is asked, not only to what is asked. Change the words, and you change his answer. Worse, he learns from what people type, so yesterday's nervous petitioners taught him to doubt today's. When the way users interact with a system bends its output, and feedback loops carry those bends forward, that is **interaction bias**."
+"Sevak listens to how a thing is asked, not only to what is asked. Change the words, and you change its answer. Worse, it learns from what people type, so yesterday's nervous petitioners taught it to doubt today's. When the way users interact with a system bends its output, and feedback loops carry those bends forward, that is **interaction bias**."
 
 Last of all, *The Royal Auditor* came to Sushila, and her voice grew quiet.
 
-"Sushila's records are spotless. But for 100 years our clerks wrote of her village as idle and unworthy, and Sevak read every one of those words. He carries a contempt he did not invent. He inherited it from us."
+"Sushila's records are spotless. But for 100 years our clerks wrote of her village as idle and unworthy, and Sevak read every one of those words. It carries a contempt it did not invent. It inherited it from us."
 
 Queen Leela was silent for a moment.
 
@@ -119,11 +119,11 @@ The Auditor looked at the 4 citizens, and then at the Queen.
 
 weigh each trade justly, not the steady wage alone,
 
-watch how the asking sways him, and cut the loop that spreads,
+watch how the asking sways it, and cut the loop that spreads,
 
 and scrub away the old contempt our grandfathers had sown.
 
-Then test him group by group before a single coin is spent,
+Then test it group by group before a single coin is spent,
 
 for the same records, fairly judged, must reach the same intent."
 
@@ -137,15 +137,11 @@ That evening Queen Leela wrote the 4 faults in her book, one line each.
 
 *Societal bias: the old prejudice we handed down.*
 
-She closed the book and looked again at the 4 citizens, still waiting below the throne.
+She closed the book and thought,
 
-"Sevak is not wicked," Queen Leela said. "He is a mirror. He shows us the holes in our records, the flaws in our rules, and the unfairness we never troubled to fix. A fair answer is not the one that arrives fastest. It is the one that treats the same records the same way, whoever happens to be asking."
+"Sevak is not wicked, but is like a mirror. It shows us the holes in our records, the flaws in our rules, and the unfairness we never troubled to fix. A fair answer is not the one that arrives fastest. It is the one that treats the same records the same way, whoever happens to be asking."
 
-*The Royal Auditor* bowed.
-
-"Indeed, Majesty. Measure him across every group, or trust him across none."
-
-And so the 4 citizens, with their 4 identical records, were judged once more. This time, they received one answer.
+The next day the 4 citizens, with their 4 identical records, were judged once more. This time, they received one answer.
 
 ## Terminology
 
