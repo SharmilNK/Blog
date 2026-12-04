@@ -193,29 +193,15 @@ Vercel to deploy.
    442 words by stopping once the plot beats were covered — see
    `memory.md`.)
 
-6. **Write a LinkedIn summary** (2-4 lines, no hashtags, hook-first — written
-   for someone scrolling, not for SEO) and prepend an entry to
-   `social/linkedin-posts.md`:
-   ```
-   ## <title> (Week <NN>, <track>)
-   https://www.orivale.com/<track>/<slug>
-
-   <2-4 line summary>
-   ```
-   Then **append the story to the "Pending" list in
-   `social/newsletter-queue.md`** (`- [ ] <title> — https://www.orivale.com/<track>/<slug>`).
-   Do NOT send any email or create any Beehiiv draft — newsletters are sent
-   manually, about one story every 15 days, decoupled from git pushes (see the
-   note in `memory.md`). There is no auto-crosspost workflow anymore.
-   The reusable email body lives at `social/email-template.html` (paste into a
-   Beehiiv HTML block). When the user is about to send a story, fill its five
-   placeholders (`{{TRACK_WEEK}}`, `{{TITLE}}`, `{{IMAGE_URL}}`, `{{TEASER}}`,
-   `{{LINK}}`) — the teaser reuses the LinkedIn blurb; the image is the story's
-   image on `https://www.orivale.com/images/...`.
+6. **Do NOT touch the social files.** The author maintains
+   `social/linkedin-posts.md` and `social/newsletter-queue.md` entirely by
+   hand. This skill must not create, append to, or modify either file, and
+   must not send any email or Beehiiv draft. If the user explicitly asks for a
+   LinkedIn blurb, give it in the chat reply only; never write it to a file.
 
 7. **Commit and push**:
    ```
-   git add src/content/<track>/week-<NN>-<kebab-title>.md social/linkedin-posts.md social/newsletter-queue.md
+   git add src/content/<track>/week-<NN>-<kebab-title>.md
    git commit -m "Add story: <title>"
    git push -u origin <current-branch>
    ```

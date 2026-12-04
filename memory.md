@@ -206,3 +206,14 @@ resetting every time.
     (`The Queen laughs, "Another score?"`) as long as each speaker turn is its
     own paragraph, and the body target is now 1000 to 1600 words (published
     stories run 950 to 1,900).
+  - 2026-12-04: Two changes from the author:
+    - The `new-story` skill must NOT write `social/linkedin-posts.md` or
+      `social/newsletter-queue.md` anymore. The author maintains both by hand.
+      Removed the social writes from SKILL.md step 6 and from the step 7
+      `git add`. Only give a LinkedIn blurb in chat if asked, never to a file.
+    - Tense rule added to `writer.md` section 2: narration and action in past
+      or past continuous tense; the words spoken in conversation stay in
+      present tense. Never narrate a story in the present tense. (The author
+      disliked the present-tense narration in the week-07 data storage draft;
+      that story was left as-is at the author's request, rule applies going
+      forward.)
