@@ -2,7 +2,7 @@
 title: "Data Storage for AI Apps"
 track: "mlops"
 week: 7
-description: "Data systems behind a production AI application: PostgreSQL, VectorDB, Redis and object storage (S3, GCS)."
+description: " PostgreSQL, VectorDB, Redis and Object storage (S3, GCS)."
 tagline: "four keepers, one answer"
 icon: "🗄️"
 characters: ["Queen Leela", "The Chief Engineer", "The Keeper of Records", "The Keeper of Meaning", "The Keeper of Speed", "The Keeper of Documents"]
