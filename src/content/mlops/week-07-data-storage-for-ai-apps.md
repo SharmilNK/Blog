@@ -67,6 +67,8 @@ Let me introduce them to you -
 
 *The Keeper of Documents* is a quiet giant with a warehouse behind him, full of scanned deeds, tax receipts, portraits, and thousands of heavy scrolls no ledger could ever hold.
 
+![Queen Leela asks to build an AI assistant, and meets her four keepers: PostgreSQL for records, a vector database for meaning, Redis for speed, and object storage for documents](/images/mlops/week-02/DB_systems.png)
+
 Queen Leela turned to the first keeper. "Alright. Aarav wants to know if his permit was approved."
 
 *The Keeper of Records* opened a great book.
