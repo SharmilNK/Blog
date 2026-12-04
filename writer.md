@@ -53,6 +53,13 @@ named only *after* the reader has seen it happen in the story, with a simple
 "That is called **X**." The story ends with a character smiling and stating
 the lesson out loud.
 
+**Tense.** Narration and action are written in the **past** or **past
+continuous** tense ("Leela watched the line from her window", "the clerks were
+still sorting letters at dawn"). The words characters actually speak in
+conversation stay in the **present** tense, the way people really talk ("I
+keep the official records in neat tables", "We search by meaning, not by
+spelling"). Never narrate a story in the present tense.
+
 ## 3. The story arc
 
 Every published story follows this shape, even when it is not split into
