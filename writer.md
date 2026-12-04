@@ -138,7 +138,8 @@ flavor; the kingdom stories share this Leela arc.)
 - **The Kingdom of Aurelia** is the main stage, ruled by **Queen Leela**:
   wise, cautious, asks sharp practical questions, and is never fooled by
   impressive numbers. ("History is full of kingdoms destroyed not by armies...
-  ...but by gifts they accepted too quickly.")
+  ...but by gifts they accepted too quickly.") Always name her **Queen Leela**
+  in the story, in narration and in dialogue, never just "Leela".
 - Recurring figures: **Prince / General Vikram**, **The Royal Librarian**,
   **The Royal Engineer**, **Archi** the engineer and team captain, the
   **Royal Council** and its ministers, **LuNa** the Queen's grandmother.

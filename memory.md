@@ -217,3 +217,5 @@ resetting every time.
       disliked the present-tense narration in the week-07 data storage draft;
       that story was left as-is at the author's request, rule applies going
       forward.)
+  - 2026-12-04: Always refer to the queen as "Queen Leela" in stories, in both
+    narration and dialogue, never just "Leela". Added to `writer.md` section 4.
