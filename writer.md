@@ -288,6 +288,9 @@ more clarity, more names.
 - Quiz questions are purely technical and never mention the story.
 - Use the image filenames the author provides; never invent images.
 - Never trim or rewrite the author's own content to satisfy a length limit.
+- An AI, model, or software character takes the pronoun **it**, never "he" or
+  "she" (the loan assistant Sevak is "it"). Human characters keep their own
+  pronouns.
 
 ## 12. Self check before handing in a draft
 
