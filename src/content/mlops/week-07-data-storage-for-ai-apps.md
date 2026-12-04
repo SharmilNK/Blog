@@ -1,8 +1,8 @@
 ---
-title: "Data Storage for AI Apps: PostgreSQL, pgvector, Redis and Object Storage"
+title: "Data Storage for AI Apps"
 track: "mlops"
 week: 7
-description: "The four data systems behind a production AI application: PostgreSQL for structured records, pgvector for embeddings and semantic search, RAG, Redis caching with TTL, and object storage (S3, GCS) for documents, and how they work together with access control, versioning, freshness, and graceful failure."
+description: "Data systems behind a production AI application: PostgreSQL, VectorDB, Redis and object storage (S3, GCS)."
 tagline: "four keepers, one answer"
 icon: "🗄️"
 characters: ["Queen Leela", "The Chief Engineer", "The Keeper of Records", "The Keeper of Meaning", "The Keeper of Speed", "The Keeper of Documents"]
@@ -36,121 +36,90 @@ quiz:
     answer: 2
 ---
 
-It is a grey morning in Aurelia, and the line outside the record office already curls around the courtyard.
+It is a grey morning in Aurelia. The line outside the record office already curls around the courtyard.
 
-*Queen Leela* watches it from her window. Somewhere in that line is Aarav, a baker whose business permit expires at the end of the month. He has come 3 times already, once because he forgot a document, once because the clerk had gone to lunch, and today just to ask one thing.
+*Queen Leela* watches it from her window. Somewhere in that line is Aarav, a baker whose business permit expires at the end of the month. He has come twice already but was sent back, once because he forgot a document and once because the clerk had gone to lunch. Today he was here again, just to ask one thing.
 
-*"What do I need to renew my permit, and have I already paid the fee?"*
+*"What do I need to renew my permit, and have are there any pending charges I need to pay?"*
 
-For centuries the kingdom answered such questions with clerks, ledgers, and patience. But the line never grows shorter, and Leela has decided it is time to try something new.
+For centuries the kingdom has answered such questions through clerks, ledgers, and patience. But Queen Leela wanted her reign to be efficient, convinient and faster. She decided it was time to try something new.
 
 Pre-read: [Vector DB & RAG](https://www.orivale.com/concepts/week-03-vectordb-rag), *what is an embedding, and what is RAG?*
 
-Her engineers had built her an assistant, a language model that could read and write like a scholar. Leela sat down to try it.
+Queen Leela sat down and asked the Royal Counciler, "What documents do I need to renew a business permit?" she asked.
 
-"What documents do I need to renew a business permit?" she asked.
+The Royal Counciler answered verbatim, in a clear tone. 
 
-The assistant answered well, clear and polite.
+Then she asked the real question, "What is the status of Aarav's permit application?"
 
-Then she asked the real question.
+The Royal Counciler paused : "Your Majesty, I do not have access to that information."
 
-"What is the status of Aarav's permit application?"
+Queen Leela frowned. "We hold thousands of permit records. Why can't you find one baker's?"
 
-The assistant paused.
+*The Chief Engineer* stepped forward, " If I may, Majesty, our Royal Counciler needs keepers who can remember answers of individual records. 
+Let me introduce them to you - 
 
-"Your Majesty, I do not have access to that information."
+*The Keeper of Records*, who has kept the kingdom's ledgers for 30 years. Every citizen, every permit, every payment was a row in his books, each with its own number. He forgot nothing and misplaced nothing.
 
-Leela frowned. "We hold thousands of permit records. Why can it not find one baker's?"
+*The Keeper of Meaning* is a little different. She does not care for exact words. She listened for what people meant and matched their meaning. For example, matching a worried "my permit is late" to a clause the law called a renewal grace period.
 
-*The Chief Engineer* stepped forward, a calm man who had wired half the palace himself.
+*The Keeper of Speed* , can be quiet impatient and hates doing the same work twice. He keeps a small box by the door with answers to the questions everyone asked, and hands them out before you have finished speaking.
 
-"Because the model can understand your question, Majesty, but it has nowhere to look. It can speak. It cannot remember. For that it needs keepers."
+*The Keeper of Documents* is a quiet giant with a warehouse behind him, full of scanned deeds, tax receipts, portraits, and thousands of heavy scrolls no ledger could ever hold.
 
-He introduced four.
-
-*The Keeper of Records* had kept the kingdom's ledgers for 30 years. Every citizen, every permit, every payment was a row in his books, each with its own number. He forgot nothing and misplaced nothing.
-
-*The Keeper of Meaning* was younger, and a little strange. She did not care for exact words. She listened for what people meant, matching a worried "my permit is late" to a clause the law called a renewal grace period.
-
-*The Keeper of Speed* was impatient and hated doing the same work twice. He kept a small box by the door with answers to the questions everyone asked, and handed them out before you had finished speaking.
-
-*The Keeper of Documents* was a quiet giant with a warehouse behind him, full of scanned deeds, tax receipts, portraits, and thousands of heavy scrolls no ledger could ever hold.
-
-Leela turned to the first keeper. "Aarav wants to know if his permit was approved."
+Queen Leela turned to the first keeper. "Alright. Aarav wants to know if his permit was approved."
 
 *The Keeper of Records* opened a great book.
 
-"I keep the official records in neat tables, one row for each application, linked to the citizen who filed it. I find Aarav by his number, read his row, and tell you the exact status."
-
-"And when the permit is approved?" Leela asked.
-
-"I change that one row, and everyone who looks afterward sees the new answer."
+"I keep the official records in neat tables, one row for each application, linked to the citizen who filed it. I find Aarav by his number, read his row, and tell you the exact status: Pending Approval"
 
 "That is called **PostgreSQL**," said *the Chief Engineer*. "Structured records the kingdom can trust."
 
-Leela nodded. "So **PostgreSQL** is where our facts live."
+Queen Leela nodded. "So **PostgreSQL** is where our facts live."
 
 Then she raised the harder case. "But the law is not a tidy table. Aarav spoke of a late renewal. Our statute never uses those words."
 
-*The Keeper of Meaning* smiled.
+*The Keeper of Meaning* smiled, "I do not search for words, Majesty. I cut each policy into small **chunks**, and for every chunk I write down its meaning as a list of numbers, an **embedding**. When a question arrives, I turn it into numbers too, and look for the chunks whose numbers point the same way. I am a **vector database**."
 
-"I do not search for words, Majesty. I cut each policy into small **chunks**, and for every chunk I write down its meaning as a list of numbers, an **embedding**. When a question arrives, I turn it into numbers too, and look for the chunks whose numbers point the same way."
-
-"Point the same way?" Leela asked.
+"Point the same way?" Queen Leela asked.
 
 "**Cosine Similarity**. A late renewal and a renewal grace period sit close together even with no shared words. Searching by meaning instead of spelling is **semantic search**."
 
-She kept those chunks and their numbers inside the Keeper of Records' own books, through an extension called **pgvector**.
+Queen Leela smiled, "That is different and smart. "
 
-"And when I hand the closest policy to the assistant before it answers," she added, "so it speaks from the law and not from guesswork, that is **RAG**."
+Just then *the Keeper of Speed* groaned, "Majesty, 1,000 citizens this morning asked the very same thing: what are the permit fees? Must the assistant work it out 1,000 times?"
 
-Just then *the Keeper of Speed* groaned.
+"I hope not. We need to avoid the rework. What would you do instead?" Queen Leela asked.
 
-"Majesty, 1,000 citizens this morning asked the very same thing: what are the permit fees? Must the assistant work it out 1,000 times?"
+He tapped his little box. "The first time, I keep the answer here. The next 999 times, I hand it straight over. Storing ready answers is **Caching**, and it works because people ask the same few questions again and again. This is **redis**"
 
-"What would you do instead?" Leela asked.
-
-He tapped his little box. "The first time, I keep the answer here. The next 999 times, I hand it straight over. Storing ready answers is **Caching**, and it works because people ask the same few questions again and again."
-
-"And when the fee changes?"
-
-"I throw the old answer away. I also set a timer on every answer, a **TTL**, so nothing stale lives in my box for long."
-
-Leela looked last at the quiet giant. "And Aarav's original deed, the one with the royal seal?"
+Queen Leela nodded and looked at the last keeper, "Do you have Aarav's original deed, the one with the royal seal?"
 
 *The Keeper of Documents* lifted a heavy scroll.
 
 "Files like this are too large and too varied for any ledger. I keep the originals in a great warehouse, **Object Storage**, the kind the outer kingdoms call Amazon S3 or Google Cloud Storage. I hold the file. *The Keeper of Records* holds a note of where it lives. *The Keeper of Meaning* holds the embedding of its words."
 
-"So each of you guards a different thing," Leela said.
+"So each of you guards a different thing," Queen Leela said, "The original file, the record, and the meaning. Same document, in three different hands."
 
-"The file, the record, and the meaning," he agreed. "The same document, in three different hands."
+Queen Leela, "Well then, lets test this out. I pick the eleventh person standing in line. Tell me when their permit expires and what they need to do to renew it?"
 
-A few days later Leela tested all four together. She logged in as a sample citizen and asked:
+The Royal Counciler moved through the keepers in turn. 
 
-*"My permit expires next month. What do I need to renew it, and have I paid the fee?"*
+He checked *the Keeper of Speed* for a ready answer. 
 
-The assistant moved through the keepers in turn. It checked *the Keeper of Speed* for a ready answer. It asked *the Keeper of Records* for the citizen's permit date and payment. It asked *the Keeper of Meaning* for the right slice of the renewal policy. That slice pointed to a form in the warehouse, so it fetched the file from *the Keeper of Documents*. Only then did the model speak.
+Then asked *the Keeper of Records* for the citizen's permit date and payment. 
 
-"Your permit expires on November 30. The renewal requires proof of business registration and a valid identification document. Your renewal fee has not yet been recorded. Here is the policy and the checklist."
+and asked *the Keeper of Meaning* for the right slice of the renewal policy. That slice pointed to a form in the warehouse, so he fetched the file from 
 
-Leela smiled. The answer was exact, grounded in real records, and true.
+*the Keeper of Documents*. 
 
-Then she asked the questions a ruler must.
+He then answered, "The permit expires on November 30. The renewal requires proof of business registration and a valid identification document. The renewal fee has not yet been recorded. Here is the policy and the checklist."
 
-"What if a keeper falls ill, and the records cannot be reached?"
+Queen Leela smiled. The answer was exact, grounded in real records, and true. 
 
-"Then the assistant must not invent an answer," said *the Chief Engineer*. "It says plainly that it cannot verify the status, and asks the citizen to return shortly. A guess is worse than a delay."
+Then she asked the questions a ruler must, "What if a keeper falls ill, and the records cannot be reached?"
 
-"And when we change a law?"
-
-"We keep the old policy and the new one in order, and mark which is current. Keeping that order is **versioning**, and serving the latest instead of the stale is **freshness**. When the words change, *the Keeper of Meaning* writes fresh **embeddings**."
-
-"And if a stranger asks for Aarav's records?"
-
-*The Keeper of Records* closed his book.
-
-"No one reads a citizen's private records just because the model asked. I check who is asking first. That is **access control**."
+"Then we must not invent an answer," said *the Chief Engineer*. "It says plainly that it cannot verify the status, and asks the citizen to return shortly. A guess is worse than a delay."
 
 Leela nodded slowly. "So storage alone is not enough. We also need guards, watchmen, copies, and a way to recover when something breaks."
 
@@ -160,7 +129,7 @@ That evening she wrote it down for the council, one line each:
 
 *PostgreSQL remembers the kingdom's records.*
 
-*pgvector retrieves knowledge by its meaning.*
+*VectorDB retrieves knowledge by its meaning.*
 
 *Redis makes the repeated work fast.*
 
@@ -168,17 +137,17 @@ That evening she wrote it down for the council, one line each:
 
 She closed the notebook and smiled.
 
-"The intelligence of our new assistant does not come from the model alone. It comes from knowing what to store, where to find it, and when to trust it."
 
-*The Chief Engineer* bowed. "Exactly, Your Majesty."
 
-The next morning Aarav asked his question once more. This time the answer came back before he had finished speaking.
+That afternoon, when it was Aarav turn at the Registry Office, he asked his question once more. 
+This time the answer came back before he had finished speaking.
+
 
 ## Terminology
 
 **PostgreSQL**: A relational database that stores structured records and supports reliable transactions.
 
-**pgvector**: A PostgreSQL extension that stores embeddings and performs vector similarity searches.
+**VectorDB**: A DB that stores embeddings and performs vector similarity searches.
 
 **Redis**: A fast in-memory data store commonly used for caching and temporary application state.
 
