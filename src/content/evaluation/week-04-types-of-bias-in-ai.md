@@ -1,8 +1,8 @@
 ---
-title: "Types of Bias in AI: Data, Algorithmic, Interaction, Societal"
+title: "Types of Bias in AI"
 track: "evaluation"
 week: 4
-description: "The four kinds of bias that make an AI treat identical cases differently: data bias (unrepresentative training data), algorithmic bias (unfair model design and scoring), interaction bias (how prompts and feedback loops shift outputs), and societal bias (inequalities inherited from data), plus feedback loops, proxy variables, disparate impact, and auditing a model for fairness across groups."
+description: " Data bias, Algorithmic bias, Interaction bias and Societal bias."
 tagline: "why did the same records differ?"
 icon: "⚖️"
 characters: ["Queen Leela", "Sevak", "The Royal Auditor", "Raju", "Meera", "Iqbal", "Sushila"]
@@ -105,10 +105,7 @@ A gasp ran round the hall, and a minister rose to his feet.
 Queen Leela raised a hand for silence, and the hall went still.
 
 ```
- society's old records --> [ training data ] --> Sevak (the model) --> the answer
-          |                       |                      |                  |
-     societal bias           data bias           algorithmic bias    interaction bias
-  (inherited contempt)   (who is missing)     (unfair design/rules)  (how it was asked)
+
 ```
 
 "Then tell me," Queen Leela said to the Auditor. "How do we make Sevak fair?"
