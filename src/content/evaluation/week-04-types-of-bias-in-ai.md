@@ -104,9 +104,7 @@ A gasp ran round the hall, and a minister rose to his feet.
 
 Queen Leela raised a hand for silence, and the hall went still.
 
-```
-
-```
+![How bias enters at each stage: society's old records (societal bias), training data (data bias), Sevak the model (algorithmic bias), and the answer (interaction bias)](/images/mlops/week-02/bias.png)
 
 "Then tell me," Queen Leela said to the Auditor. "How do we make Sevak fair?"
 
