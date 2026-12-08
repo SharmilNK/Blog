@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
 import { getTrack, type TrackId } from '../lib/tracks';
 
 interface Props {
@@ -31,6 +32,16 @@ const meta = getTrack(track);
     <p class="mt-10 text-sm">
       <a href="/quiz" class="font-medium text-violet-600 hover:underline">Test what you just learned →</a>
     </p>
+
+    <!-- Subscribe: shown on every story so readers arriving from shared links can sign up -->
+    <section class="mt-12 rounded-2xl bg-gradient-to-br from-violet-50 to-indigo-50 p-6 sm:p-8">
+      <p class="text-xs font-semibold uppercase tracking-wider text-violet-600">Enjoyed this story?</p>
+      <h2 class="mt-1 font-display text-xl font-extrabold tracking-tight text-slate-900">Get the next one in your inbox.</h2>
+      <p class="mt-1 leading-relaxed text-slate-600">One thoughtfully written story. Every two weeks.</p>
+      <div class="mt-4">
+        <SubscribeForm />
+      </div>
+    </section>
 
     {/* Subtle provenance marker: original writing, traceable if lifted. */}
     <p class="mt-8 text-xs text-slate-300 select-none">© orivale.ideas · original writing · sharmilkn_orivale.ideas</p>
