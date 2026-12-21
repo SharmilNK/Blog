@@ -2,7 +2,7 @@
 title: "Scaling RAG in Production"
 track: "mlops"
 week: 5
-description: "Explore distributed retrieval, indexing, caching, permissions, and the engineering trade-offs behind fast, reliable RAG systems."
+description: "Distributed retrieval, indexing, caching, permissions, and RAG trade offs at scale."
 tagline: "one room can't serve a kingdom"
 icon: "🏛️"
 characters: ["Queen Leela", "The Royal Librarian", "The Dispatcher", "The Gatekeeper", "The Scribe", "The Memory Clerk"]

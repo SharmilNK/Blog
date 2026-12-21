@@ -2,7 +2,7 @@
 title: "Model Drift : Detect & Remedy"
 track: "mlops"
 week: 1
-description: "An intruder named Drift slips past every dashboard for three weeks while the model quietly decays, until one downstream metric breaks."
+description: "Detecting and remedying model drift with monitoring and retraining."
 tagline: "production down"
 icon: "⚠️"
 characters: ["Drift", "Monitor", "Status", "Engineer"]

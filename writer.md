@@ -230,10 +230,12 @@ flavor; the kingdom stories share this Leela arc.)
 - `tagline`: short and lowercase, often a question or a hook: "who does it
   refer to?", "was the right metric used?", "which weapon to draw",
   "the wardrobe that remembers".
-- `description`: a compact list of the topics covered, readable on a card.
-  "Agent Development Kit (ADK): the LLM Agent (model, instructions, tools),
-  automatic tool calling, multi agent workflows, structured output,
-  callbacks and deployment."
+- `description`: a short keyword list of the topics, 1 to 2 lines, not a
+  sentence. It renders verbatim on the story card, so keep it clean and
+  scannable, roughly 60 to 110 characters. Example: "Input guardrails,
+  caching, RAG, a model gateway, the LLM, output validation, observability
+  and evaluation." The 800 character schema limit is only a ceiling, never a
+  target.
 - `socialSnippet`: a curious hook naming the protagonist and the topics.
 
 ## 9. What the author changes in machine drafts

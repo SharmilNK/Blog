@@ -57,7 +57,9 @@ Vercel to deploy.
      as Judge". Do NOT use the narrative name (not "The Attention Heist", not
      "Drift Walks the Night Shift"). Keep the story's characters and plot inside
      the body; the title stays purely technical. The `tagline` can stay playful.
-   - `track`, `week`, `description` (<=800 chars, SEO-facing),
+   - `track`, `week`, `description` (a SHORT keyword list of the topics, 1 to
+     2 lines, ~60 to 110 chars, not a sentence; it renders verbatim on the
+     story card, so keep it clean and scannable; <=800 is only a ceiling),
      `tagline` (<=40 chars, short hook shown on the story's gradient card),
      `icon` (a single emoji, <=8 chars, shown on the card and story header),
      `characters` (array), `publishDate` (next Monday from today, ISO date),

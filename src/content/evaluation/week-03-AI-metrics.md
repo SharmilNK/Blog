@@ -2,7 +2,7 @@
 title: "AI Product metrics"
 track: "evaluation"
 week: 3
-description: "Metrics that matter: AI quality (accuracy, hallucination, groundedness), Agent metrics (tool success rate, trajectory evaluation), RAG, Performance, Safety, and Observability metrics."
+description: "AI quality, agent, RAG, performance, safety, and observability metrics."
 tagline: "was the right metric used?"
 icon: "📊"
 characters: ["Queen Leela", "LuNa", "The Treasurer", "The Minister of Public Services", "The Minister of Public Affairs"]

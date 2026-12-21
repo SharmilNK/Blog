@@ -2,7 +2,7 @@
 title: "Vector DB & RAG"
 track: "concepts"
 week: 2
-description: "Nimmi transforms her chaotic wardrobe into a Vector Database and discovers how Retrieval-Augmented Generation (RAG) always finds the perfect outfit."
+description: "Embeddings, vector databases, and how Retrieval Augmented Generation (RAG) works."
 tagline: "the wardrobe that remembers"
 icon: "🧳"
 characters: ["Nimmi", "Keeper of Memories"]
