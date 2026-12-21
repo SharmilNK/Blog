@@ -2,7 +2,7 @@
 title: "Stateful Agent Orchestration"
 track: "mlops"
 week: 4
-description: "Designing an AI patient flow system for the ER, using LangChain or LangGraph, plus Langflow for building flows visually and LangSmith and Langfuse for tracing and evaluating runs."
+description: "Stateful agent orchestration with LangChain, LangGraph, Langflow, LangSmith, and Langfuse."
 icon: "🏥"
 characters: ["Archi", "The Hospital Admin"]
 publishDate: 2026-08-10

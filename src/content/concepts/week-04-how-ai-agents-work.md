@@ -2,7 +2,7 @@
 title: "How AI Agents Work: Memory, Tools & Guardrails"
 track: "concepts"
 week: 3
-description: "Anatomy of an AI agent: intent classification, choosing the right model, model and tool contracts, tools, state and execution context, types of agent memory, guardrails, protecting sensitive information, human approval and evaluation."
+description: "AI agent anatomy: intent, model and tool selection, memory, guardrails, and evaluation."
 tagline: "how an AI agent really works"
 icon: "🧠"
 characters: ["Grandma", "Aarav", "The Cashier", "The Master Baker", "The Apprentice", "The Quality Inspector"]

@@ -2,7 +2,7 @@
 title: "Model & Metrics: BLEU, RAGAS, LLM Judge"
 track: "evaluation"
 week: 1
-description: "Three witnesses, BLEU, RAGAS, and Judge, put one model answer on trial and cannot agree on whether it is actually good."
+description: "LLM evaluation with BLEU, RAGAS, and LLM as Judge."
 tagline: "objection"
 icon: "⚖️"
 characters: ["Model", "BLEU", "RAGAS", "Judge"]

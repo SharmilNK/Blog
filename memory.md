@@ -224,3 +224,11 @@ resetting every time.
     their own pronouns. Added to `writer.md` section 11. Also: do not leave
     petitioners/citizens physically waiting through to the evening just to get a
     verdict; resolve the next day instead (from the week-04 bias story ending).
+  - 2026-12-07: Story `description` must be SHORT, 1 to 2 lines, a clean
+    keyword list (not a sentence), roughly 60 to 110 chars. It renders verbatim
+    on the story card (`StoryCard.astro`, no line clamp), so long or multi-line
+    descriptions make the card grid look messy. Shortened all existing long
+    descriptions to this style; updated `writer.md` section 8 and SKILL.md. The
+    800-char schema limit stays as a ceiling, not a target. Templates the author
+    likes: week-07 "PostgreSQL, VectorDB, Redis and Object storage (S3, GCS)."
+    and week-08 (author's own edit).

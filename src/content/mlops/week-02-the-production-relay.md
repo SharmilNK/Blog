@@ -2,7 +2,7 @@
 title: "Five Pillars of MLOps"
 track: "mlops"
 week: 2
-description: "A relay race through the four hurdles of MLOps: reproducible pipelines, automated deployment, continuous monitoring, and operational governance."
+description: "Reproducible pipelines, automated deployment, monitoring, and governance."
 tagline: "the relay race"
 icon: "🏃"
 characters: ["Archi", "Reliability", "Observability", "Infrastructure", "Scalability", "Cost"]
