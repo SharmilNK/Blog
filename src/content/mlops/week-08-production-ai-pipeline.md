@@ -2,7 +2,7 @@
 title: "Anatomy of a Production AI Application Pipeline"
 track: "mlops"
 week: 8
-description: "The stages of a production AI application, told as a tarot reading: input guardrails (validation, PII masking, prompt injection detection, auth, rate limiting), caching (exact and semantic, TTL, invalidation), RAG (ingestion, chunking and embeddings, retrieval, reranking, grounding), the model gateway (routing, fallback, retries, token budgets), the LLM (prompting, structured output, tool calling), output validation (schema, groundedness, hallucination and citation checks), and the cross cutting layer of observability and evaluation."
+description: "Input guardrails, Caching, RAG, a Model gateway, the LLM, Output validation, Observability and Evaluation."
 tagline: "seven cards, one safe answer"
 icon: "🔮"
 characters: ["Queen Leela", "The Seer", "The Gatekeeper", "The Keeper of Echoes", "The Archivist", "The Routemaster", "The Oracle", "The Examiner", "The Watcher"]
