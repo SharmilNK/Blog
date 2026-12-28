@@ -126,27 +126,25 @@ Queen Leela raised a hand, but it was *The Keeper of Echoes* who answered.
 
 *The Seer* gathered the cards and laid the order out plainly.
 
-```
-             
-```
+![The complete production AI pipeline: a user request flows through input guardrails, cache, RAG, the model gateway, the LLM, and output validation, with observability and evaluation watching over every stage](/images/mlops/week-02/How%20the%20Complete%20Pipeline%20Works.png)
 
 Then *The Seer* spoke in a verse.
 
-"Guard the gate before you think,
+"Guard the gate before you start,
 
-keep what you have said,
+reuse the answers known by heart,
 
-fetch the law so none shall guess,
+fetch the facts the question needs,
 
-choose the road ahead,
+choose the road on which it speeds,
 
-speak, then weigh the words you spoke,
+let the model speak its mind,
 
-and over all, one eye,
+then check the words it leaves behind,
 
-that watches while the answer runs,
+and over all, with watchful eye,
 
-and judges by and by."
+trace and judge as days go by."
 
 Queen Leela looked at Kabir's scroll, the hidden line already struck out, the border law already fetched.
 
