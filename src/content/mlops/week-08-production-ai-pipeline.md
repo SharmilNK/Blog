@@ -127,26 +127,10 @@ Queen Leela raised a hand, but it was *The Keeper of Echoes* who answered.
 *The Seer* gathered the cards and laid the order out plainly.
 
 ```
-             Kabir's scroll (the request)
-                       |
-   1. Input Guardrails    validate, authenticate, mask, strike injection
-                       |
-   2. Cache               seen this before? hand it back
-                       |
-   3. RAG                 fetch the border law by meaning
-                       |
-   4. Model Gateway       pick the right oracle
-                       |
-   5. LLM                 compose the answer
-                       |
-   6. Output Validation   grounded? safe? cited?
-                       |
-             the final answer to Kabir
-
-   7. The Watcher  ( Observability + Evaluation )  stands over every step
+             
 ```
 
-Then *The Seer* spoke the spread as a verse.
+Then *The Seer* spoke in a verse.
 
 "Guard the gate before you think,
 
